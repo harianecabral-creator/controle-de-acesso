@@ -1,0 +1,137 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  username  String   @unique
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model DiasSemana {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  codigo    String   @unique
+  desig     String
+  estado    String   @default("A")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("dias_semanas")
+}
+
+model DocumentoTp {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  nome      String   @unique
+  descricao String
+  estado    String   @default("A")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("documento_tps")
+}
+
+model Tecnologia {
+  id               String   @id @default(auto()) @map("_id") @db.ObjectId
+  nome             String   @unique
+  dados_utilizador String
+  estado           String
+  dt_registo       DateTime
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("tecnologias")
+}
+
+model Moeda {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  codigo       String   @unique
+  desg         String   @unique
+  simbolo      String
+  flag_default Boolean?
+  dt_registo   DateTime
+  estado       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("moedas")
+}
+
+model Topico {
+  id         String   @id @default(auto()) @map("_id") @db.ObjectId
+  nome       String   @unique
+  dataUser   String
+  dt_registo DateTime
+  estado     String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@map("topicos")
+}
+
+model ServerMqtt {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  host_mqtt   String
+  port_mqtt   Int
+  host_socket String
+  port_socket Int
+  client_id   String
+  username    String
+  password    String
+  safe        Boolean  @default(false)
+  active      Boolean  @default(false)
+  default     Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("server_mqtts")
+}
+
+model ServerSm {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  accountSID  String   @unique
+  authToken   String   @unique
+  numberPhone String   @unique
+  active      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("server_sms")
+}
+
+model Mail {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  host      String
+  port      String
+  username  String
+  password  String
+  secure    Boolean
+  estado    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("mail")
+}
+
+model MapBox {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  username     String   @unique
+  password     String   @unique
+  access_token String
+  latitude     Float
+  longitude    Float
+  active       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("map_boxes")
+}

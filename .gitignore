@@ -1,0 +1,40 @@
+# Legacy stack (Adonis/Angular) - lives in its own repos on github.com/tryon-cv
+CA/scaa-backend/
+CA/scaa-frontend/
+CA/docker-compose.yml
+CA/package-lock.json
+/package-lock.json
+
+# Dependencies
+node_modules/
+
+# Env files (contains secrets: JWT_SECRET, DB credentials, etc.)
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+.next/
+build/
+out/
+
+# MongoDB local data
+.mongodata/
+.mongodata.OLD-nao-usar-sincronizado-via-onedrive/
+
+# Old local-only git history from scaa-frontend-next (folded into this repo without history)
+.git-old-local-history/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Claude Code session files
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

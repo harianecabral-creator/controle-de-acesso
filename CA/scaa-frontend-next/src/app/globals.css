@@ -1,0 +1,37 @@
+:root {
+  --cui-primary: #20a8d8;
+  --cui-primary-rgb: 32, 168, 216;
+  --cui-link-color: #20a8d8;
+  --cui-link-color-rgb: 32, 168, 216;
+  --scaa-bg: #e4e5e6;
+  --scaa-sidebar-bg: #2f353a;
+}
+
+body {
+  margin: 0;
+  background: var(--scaa-bg);
+}
+
+.scaa-sidebar {
+  --cui-sidebar-bg: var(--scaa-sidebar-bg);
+  --cui-sidebar-color: rgba(255, 255, 255, 0.8);
+  --cui-sidebar-nav-link-color: rgba(255, 255, 255, 0.8);
+  --cui-sidebar-nav-link-hover-color: #fff;
+  --cui-sidebar-nav-link-hover-bg: rgba(255, 255, 255, 0.05);
+  --cui-sidebar-nav-link-active-color: #fff;
+  --cui-sidebar-nav-link-active-bg: rgba(255, 255, 255, 0.1);
+  --cui-sidebar-nav-title-color: rgba(255, 255, 255, 0.6);
+  --cui-sidebar-border-color: rgba(0, 0, 0, 0.2);
+}
+
+.scaa-header {
+  border-bottom: 1px solid #c8ced3;
+}
+
+.scaa-footer {
+  border-top: 1px solid #c8ced3;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: #23282c;
+}

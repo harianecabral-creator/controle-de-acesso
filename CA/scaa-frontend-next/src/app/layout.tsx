@@ -1,0 +1,19 @@
+import type { Metadata } from 'next';
+import '@coreui/coreui/dist/css/coreui.min.css';
+import './globals.css';
+import { QueryProvider } from '@/lib/query-provider';
+
+export const metadata: Metadata = {
+  title: 'SCAA Admin',
+  description: 'SCAA Admin',
+};
+
+export default function RootLayout({ children }: LayoutProps<'/'>) {
+  return (
+    <html lang="pt">
+      <body>
+        <QueryProvider>{children}</QueryProvider>
+      </body>
+    </html>
+  );
+}
